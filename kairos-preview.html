@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KAIROS Brand Launch Preview</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --kairos-obsidian: #0b0d0f;
+      --kairos-bone: #f5f3ec;
+      --kairos-brass: #c9a227;
+      --kairos-brass-dim: #a9891f;
+      --kairos-steel: #6b6f76;
+      --kairos-men-image: url('https://images.unsplash.com/photo-1517838277536-f5f99be501cd?q=80&w=1200');
+      --kairos-women-image: url('https://images.unsplash.com/photo-1518310383802-640c2de311b2?q=80&w=1200');
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', sans-serif; background-color: var(--kairos-bone); color: var(--kairos-obsidian); overflow-x: hidden; }
+    h1, h2, h3, h4 { font-family: 'Bebas Neue', sans-serif; text-transform: uppercase; font-weight: 400; letter-spacing: 0.03em; line-height: 0.95; }
+    a { color: inherit; }
+    .eyebrow { font-family: 'Space Mono', monospace; font-size: 0.75rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--kairos-brass); }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important; animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important; scroll-behavior: auto !important;
+      }
+    }
+
+    .announcement-bar { background-color: var(--kairos-obsidian); color: var(--kairos-bone); text-align: center; padding: 10px; font-family: 'Space Mono', monospace; font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase; }
+    .announcement-bar strong { color: var(--kairos-brass); }
+
+    .site-header { background-color: var(--kairos-bone); display: flex; justify-content: space-between; align-items: center; padding: 15px 40px; border-bottom: 1px solid #e5e2d8; position: sticky; top: 0; z-index: 100; }
+    .logo-container { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; text-decoration: none; cursor: pointer; }
+    .logo-text { font-family: 'Bebas Neue', sans-serif; font-size: 1.9rem; letter-spacing: 4px; color: var(--kairos-obsidian); }
+    .logo-tagline { font-family: 'Space Mono', monospace; font-size: 0.6rem; letter-spacing: 0.2em; color: var(--kairos-brass); text-transform: uppercase; }
+    .site-nav { display: flex; gap: 30px; }
+    .site-nav a { text-decoration: none; color: var(--kairos-obsidian); font-weight: 700; font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase; transition: color 0.2s ease; cursor: pointer; border-bottom: 2px solid transparent; padding-bottom: 2px; }
+    .site-nav a:hover, .site-nav a.active { border-bottom-color: var(--kairos-brass); }
+    .site-nav a:focus-visible, .logo-container:focus-visible, button:focus-visible, .kairos-split-btn:focus-visible { outline: 2px solid var(--kairos-brass); outline-offset: 3px; }
+
+    .kairos-split-banner { position: relative; display: flex; width: 100%; height: calc(100vh - 110px); overflow: hidden; background-color: var(--kairos-obsidian); }
+    .kairos-half { position: relative; width: 50%; height: 100%; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 80px; overflow: hidden; }
+    .kairos-half::before { content: ""; position: absolute; inset: 0; background-size: cover; background-position: center; filter: grayscale(15%) contrast(1.05); transition: transform 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94); z-index: 0; }
+    .men-side::before { background-image: var(--kairos-men-image); }
+    .women-side::before { background-image: var(--kairos-women-image); }
+    .kairos-half:hover::before { transform: scale(1.08); }
+    .kairos-overlay { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0) 45%, rgba(0,0,0,0.82) 100%); z-index: 1; }
+
+    .kairos-seam {
+      position: absolute; top: 0; left: 50%; width: 3px; height: 100%;
+      background: linear-gradient(180deg, var(--kairos-brass) 0%, rgba(201,162,39,0.15) 100%);
+      transform: translateX(-50%) rotate(2.5deg); transform-origin: top center;
+      box-shadow: 0 0 24px rgba(201,162,39,0.55); z-index: 3; pointer-events: none;
+    }
+
+    .kairos-time-badge {
+      position: absolute; top: 24px; right: 32px; z-index: 4; font-family: 'Space Mono', monospace;
+      font-size: 0.72rem; letter-spacing: 0.12em; color: var(--kairos-brass);
+      border: 1px solid rgba(201,162,39,0.5); padding: 6px 12px; background: rgba(11,13,15,0.4); backdrop-filter: blur(2px);
+    }
+    .kairos-time-badge span { color: var(--kairos-bone); }
+
+    .kairos-content { position: relative; text-align: center; color: var(--kairos-bone); z-index: 2; }
+    .kairos-content h2 { font-size: 3.2rem; margin-bottom: 25px; text-shadow: 0 4px 16px rgba(0,0,0,0.6); }
+    .kairos-split-btn {
+      display: inline-block; background-color: var(--kairos-bone); color: var(--kairos-obsidian); padding: 16px 45px;
+      font-family: 'Space Mono', monospace; font-weight: 700; text-decoration: none; text-transform: uppercase;
+      letter-spacing: 0.14em; font-size: 0.82rem; border: 1px solid var(--kairos-obsidian);
+      transition: all 0.25s ease; cursor: pointer;
+    }
+    .kairos-split-btn:hover { background-color: var(--kairos-brass); color: var(--kairos-obsidian); border-color: var(--kairos-brass); transform: translateY(-3px); box-shadow: 0 10px 20px rgba(201,162,39,0.35); }
+
+    .section-title-wrap { text-align: center; padding: 80px 20px 40px; }
+    .section-title-wrap .eyebrow { display: block; margin-bottom: 10px; }
+    .section-title-wrap h2 { font-size: 2.4rem; margin-bottom: 10px; }
+    .section-title-wrap p { color: var(--kairos-steel); font-size: 0.95rem; }
+
+    .carousel-container, .grid-container { max-width: 1400px; margin: 0 auto; padding: 0 40px 80px; }
+    .grid-container { padding-top: 50px; }
+    .product-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px; }
+    .product-card { display: flex; flex-direction: column; cursor: pointer; }
+    .product-image-wrap { background-color: #ece9df; aspect-ratio: 4 / 5; overflow: hidden; position: relative; }
+    .product-image-wrap img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94); }
+    .product-card:hover .product-image-wrap img { transform: scale(1.06); }
+    .product-info { padding: 15px 5px 0; }
+    .product-title { font-weight: 600; font-size: 0.95rem; margin-bottom: 6px; text-transform: none; font-family: 'Inter', sans-serif; }
+    .product-price { font-family: 'Space Mono', monospace; font-weight: 700; font-size: 0.85rem; color: var(--kairos-brass-dim); }
+
+    .mission-banner { background-color: var(--kairos-obsidian); color: var(--kairos-bone); padding: 110px 40px; text-align: center; }
+    .mission-content { max-width: 720px; margin: 0 auto; }
+    .mission-content .eyebrow { display: block; margin-bottom: 18px; }
+    .mission-content h3 { font-size: 2.8rem; margin-bottom: 24px; letter-spacing: 0.06em; }
+    .mission-content .rule { width: 60px; height: 2px; background: var(--kairos-brass); margin: 0 auto 30px; }
+    .mission-content p { font-size: 1.05rem; line-height: 1.8; color: #cfcabb; margin-bottom: 34px; }
+
+    .community-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; max-width: 1400px; margin: 0 auto; padding: 0 40px 100px; }
+    .community-card { position: relative; aspect-ratio: 1 / 1; overflow: hidden; background-color: #ece9df; }
+    .community-card img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(100%) contrast(1.05); transition: filter 0.4s ease, transform 0.5s ease; }
+    .community-card:hover img { filter: grayscale(0%); transform: scale(1.05); }
+    .community-handle { position: absolute; bottom: 15px; left: 15px; font-family: 'Space Mono', monospace; background-color: rgba(11,13,15,0.85); color: var(--kairos-brass); padding: 5px 12px; font-size: 0.72rem; letter-spacing: 0.05em; }
+
+    .collection-header { text-align: center; padding: 60px 20px 40px; background-color: #faf9f5; border-bottom: 1px solid #ece9df; }
+    .collection-header .eyebrow { display: block; margin-bottom: 10px; }
+    .collection-header h1 { font-size: 2.8rem; }
+    .collection-header p { margin-top: 10px; color: var(--kairos-steel); font-size: 0.95rem; }
+
+    .pdp-container { max-width: 1200px; margin: 0 auto; padding: 40px 20px; display: flex; gap: 60px; }
+    .back-btn { font-family: 'Space Mono', monospace; font-size: 0.78rem; letter-spacing: 0.05em; color: var(--kairos-steel); cursor: pointer; display: inline-block; margin-bottom: 20px; transition: color 0.2s; }
+    .back-btn:hover { color: var(--kairos-brass-dim); }
+    .pdp-gallery { width: 55%; position: relative; }
+    .pdp-main-image { width: 100%; background-color: #ece9df; aspect-ratio: 4 / 5; object-fit: cover; }
+    .pdp-details { width: 45%; position: sticky; top: 130px; height: fit-content; }
+    .pdp-title { font-size: 2.6rem; margin-bottom: 10px; line-height: 0.95; }
+    .pdp-price { font-family: 'Space Mono', monospace; font-size: 1.25rem; font-weight: 700; margin-bottom: 30px; color: var(--kairos-brass-dim); }
+    .pdp-variant-title { font-family: 'Space Mono', monospace; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 12px; }
+    .pdp-variant-title span { color: var(--kairos-steel); font-weight: 400; }
+    .color-swatch-group { display: flex; gap: 12px; margin-bottom: 30px; }
+    .color-swatch { width: 28px; height: 28px; border-radius: 50%; border: 1px solid #e5e2d8; cursor: pointer; position: relative; }
+    .color-swatch.active::after { content: ""; position: absolute; inset: -4px; border: 2px solid var(--kairos-brass); border-radius: 50%; }
+    .size-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-bottom: 35px; }
+    .size-option { border: 1px solid #e5e2d8; background: transparent; padding: 14px 0; text-align: center; font-family: 'Space Mono', monospace; font-weight: 700; font-size: 0.82rem; cursor: pointer; transition: all 0.2s ease; }
+    .size-option:hover { border-color: var(--kairos-obsidian); }
+    .size-option.selected { border-color: var(--kairos-obsidian); background-color: var(--kairos-obsidian); color: var(--kairos-bone); }
+    .pdp-add-btn { width: 100%; background-color: var(--kairos-obsidian); color: var(--kairos-bone); border: none; padding: 18px; font-family: 'Space Mono', monospace; font-weight: 700; font-size: 0.95rem; letter-spacing: 0.14em; text-transform: uppercase; cursor: pointer; margin-bottom: 40px; transition: background-color 0.2s; }
+    .pdp-add-btn:hover { background-color: var(--kairos-brass-dim); }
+    .accordion-item { border-top: 1px solid #e5e2d8; padding: 18px 0; }
+    .accordion-header { display: flex; justify-content: space-between; align-items: center; font-family: 'Space Mono', monospace; font-weight: 700; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; cursor: pointer; }
+    .accordion-content { padding-top: 12px; font-size: 0.9rem; color: #4d4d4d; line-height: 1.5; }
+
+    .site-footer { background-color: #faf9f5; border-top: 1px solid #ece9df; padding: 80px 40px 40px; }
+    .footer-container { max-width: 1400px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px; margin-bottom: 60px; }
+    .footer-col h4 { font-family: 'Space Mono', monospace; font-size: 0.75rem; letter-spacing: 0.14em; margin-bottom: 20px; color: var(--kairos-brass-dim); }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: 12px; }
+    .footer-col ul li a { text-decoration: none; color: #555248; font-size: 0.85rem; font-weight: 500; transition: color 0.2s ease; }
+    .footer-col ul li a:hover { color: var(--kairos-brass-dim); }
+    .newsletter-form { display: flex; flex-direction: column; gap: 10px; }
+    .newsletter-form p { font-size: 0.85rem; color: #555248; line-height: 1.5; }
+    .newsletter-input-group { display: flex; }
+    .newsletter-input { flex: 1; padding: 12px 15px; border: 1px solid #d6d2c4; border-right: none; font-family: 'Inter', sans-serif; font-size: 0.85rem; outline: none; background: transparent; }
+    .newsletter-submit { background-color: var(--kairos-obsidian); color: var(--kairos-bone); border: none; padding: 0 20px; font-family: 'Space Mono', monospace; font-weight: 700; cursor: pointer; font-size: 0.8rem; text-transform: uppercase; }
+    .newsletter-submit:hover { background-color: var(--kairos-brass-dim); }
+    .footer-bottom { max-width: 1400px; margin: 0 auto; border-top: 1px solid #ece9df; padding-top: 30px; display: flex; justify-content: space-between; align-items: center; font-family: 'Space Mono', monospace; font-size: 0.72rem; color: #8a8676; }
+    .payment-icons { display: flex; gap: 10px; font-weight: 700; letter-spacing: 1px; }
+
+    .page-section { display: none; }
+    .page-section.active-page { display: block; }
+
+    @media (max-width: 1024px) {
+      .product-grid, .footer-container { grid-template-columns: repeat(2, 1fr); }
+      .community-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 768px) {
+      .site-header { flex-direction: column; gap: 15px; padding: 15px; }
+      .site-nav { gap: 15px; }
+      .logo-container { align-items: center; }
+      .kairos-split-banner { flex-direction: column; height: 110vh; }
+      .kairos-half { width: 100%; height: 50%; }
+      .kairos-seam { top: 0; left: 0; width: 100%; height: 3px; transform: rotate(0deg); }
+      .kairos-time-badge { top: 12px; right: 12px; font-size: 0.6rem; }
+      .product-grid, .community-grid, .footer-container { grid-template-columns: repeat(2, 1fr); gap: 15px; }
+      .carousel-container, .community-grid, .site-footer { padding-left: 20px; padding-right: 20px; }
+      .pdp-container { flex-direction: column; gap: 30px; }
+      .pdp-gallery, .pdp-details { width: 100%; }
+      .pdp-details { position: relative; top: 0; }
+      .footer-container { grid-template-columns: 1fr; gap: 30px; }
+      .footer-bottom { flex-direction: column; gap: 15px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="announcement-bar">Free shipping over $75 &nbsp;/&nbsp; <strong>Seize the moment</strong></div>
+
+  <header class="site-header">
+    <a onclick="navigateTo('home')" class="logo-container">
+      <span class="logo-text">KAIROS</span>
+      <span class="logo-tagline">Seize the Moment</span>
+    </a>
+    <nav class="site-nav">
+      <a onclick="navigateTo('new')" id="nav-new">New Releases</a>
+      <a onclick="navigateTo('men')" id="nav-men">Men</a>
+      <a onclick="navigateTo('women')" id="nav-women">Women</a>
+      <a onclick="navigateTo('accessories')" id="nav-accessories">Accessories</a>
+    </nav>
+  </header>
+
+  <div id="page-home" class="page-section active-page">
+    <div class="kairos-split-banner">
+      <div class="kairos-half men-side">
+        <div class="kairos-overlay"></div>
+        <div class="kairos-content">
+          <h2>Men's Training</h2>
+          <button onclick="navigateTo('men')" class="kairos-split-btn">Shop Men</button>
+        </div>
+      </div>
+      <div class="kairos-half women-side">
+        <div class="kairos-overlay"></div>
+        <div class="kairos-content">
+          <h2>Women's Training</h2>
+          <button onclick="navigateTo('women')" class="kairos-split-btn">Shop Women</button>
+        </div>
+      </div>
+      <div class="kairos-seam"></div>
+      <div class="kairos-time-badge">THE MOMENT — <span id="live-clock">00:00:00</span></div>
+    </div>
+
+    <div class="section-title-wrap">
+      <span class="eyebrow">Team KAIROS</span>
+      <h2>Trending Now</h2>
+      <p>High-demand gear worn by Team KAIROS.</p>
+    </div>
+    <div class="carousel-container">
+      <div class="product-grid" id="homepage-trending-grid"></div>
+    </div>
+
+    <section class="mission-banner">
+      <div class="mission-content">
+        <span class="eyebrow">Our Philosophy</span>
+        <h3>KAIROS: Seize the Moment</h3>
+        <div class="rule"></div>
+        <p>In ancient Greece, "Kairos" represented the supreme, critical, opportune moment. It wasn't about regular passing time — it was about the precise instant to strike, adapt, and transform. We build the tactical activewear that ensures you are physically optimized when your moment arrives.</p>
+        <button onclick="navigateTo('new')" class="kairos-split-btn">Explore the Collection</button>
+      </div>
+    </section>
+
+    <div class="section-title-wrap">
+      <span class="eyebrow">Community</span>
+      <h2>Wear KAIROS. Seize the Instant.</h2>
+      <p>Tag @KAIROS on socials to get featured.</p>
+    </div>
+    <div class="community-grid">
+      <div class="community-card"><img src="https://images.unsplash.com/photo-1517838277536-f5f99be501cd?q=80&w=600" alt="Athlete"><span class="community-handle">@johndoefit</span></div>
+      <div class="community-card"><img src="https://images.unsplash.com/photo-1541534741688-6078c6bfb5c5?q=80&w=600" alt="Athlete"><span class="community-handle">@sarah_lifts</span></div>
+      <div class="community-card"><img src="https://images.unsplash.com/photo-1518310383802-640c2de311b2?q=80&w=600" alt="Athlete"><span class="community-handle">@alex_trains</span></div>
+      <div class="community-card"><img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=600" alt="Athlete"><span class="community-handle">@mfit_kairos</span></div>
+    </div>
+  </div>
+
+  <div id="page-new" class="page-section">
+    <div class="collection-header"><span class="eyebrow">Latest Drop</span><h1>New Releases</h1><p>The latest structural drops engineered for peak physical movement.</p></div>
+    <div class="grid-container"><div class="product-grid" id="grid-new"></div></div>
+  </div>
+
+  <div id="page-men" class="page-section">
+    <div class="collection-header"><span class="eyebrow">Men's</span><h1>Men's Activewear</h1><p>Engineered to withstand the heaviest sets and high-intensity sessions.</p></div>
+    <div class="grid-container"><div class="product-grid" id="grid-men"></div></div>
+  </div>
+
+  <div id="page-women" class="page-section">
+    <div class="collection-header"><span class="eyebrow">Women's</span><h1>Women's Activewear</h1><p>Zero distractions. High-rise contours built for absolute structural lift.</p></div>
+    <div class="grid-container"><div class="product-grid" id="grid-women"></div></div>
+  </div>
+
+  <div id="page-accessories" class="page-section">
+    <div class="collection-header"><span class="eyebrow">Accessories</span><h1>Training Accessories</h1><p>High-quality hardware setups to lock in your execution variables.</p></div>
+    <div class="grid-container"><div class="product-grid" id="grid-accessories"></div></div>
+  </div>
+
+  <div id="page-pdp" class="page-section">
+    <div class="grid-container" style="padding-top:20px; padding-bottom: 0;">
+      <span class="back-btn" onclick="goBackToCollection()">← Back</span>
+    </div>
+    <div class="pdp-container">
+      <div class="pdp-gallery"><img id="pdp-target-image" src="" alt="Product Showcase" class="pdp-main-image"></div>
+      <div class="pdp-details">
+        <h1 id="pdp-target-title" class="pdp-title">Product Title</h1>
+        <div id="pdp-target-price" class="pdp-price">$0.00 USD</div>
+        <div class="pdp-variant-title">Color: <span id="pdp-target-color">Black</span></div>
+        <div class="color-swatch-group">
+          <div class="color-swatch active" style="background-color: #111111;"></div>
+          <div class="color-swatch" style="background-color: #707070;"></div>
+          <div class="color-swatch" style="background-color: #dcdcdc;"></div>
+        </div>
+        <div class="pdp-variant-title">Select Size</div>
+        <div class="size-grid" id="pdp-size-container"></div>
+        <button class="pdp-add-btn" onclick="alert('Added item to your test bag configuration!')">Add to Bag</button>
+        <div class="accordion-item">
+          <div class="accordion-header">Description <span>▼</span></div>
+          <div class="accordion-content" id="pdp-target-desc">Product description goes here.</div>
+        </div>
+        <div class="accordion-item">
+          <div class="accordion-header">Features & Materials <span>▼</span></div>
+          <div class="accordion-content">
+            • 4-way hyper-stretch fabric architecture<br>
+            • Sweat-wicking moisture management processing<br>
+            • Frictionless geometric seams construction
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-col">
+        <h4>Help & Support</h4>
+        <ul>
+          <li><a href="#" onclick="return false;">Delivery & Returns</a></li>
+          <li><a href="#" onclick="return false;">Submit a Return</a></li>
+          <li><a href="#" onclick="return false;">Size Guides</a></li>
+          <li><a href="#" onclick="return false;">FAQ & Help Center</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Explore KAIROS</h4>
+        <ul>
+          <li><a onclick="navigateTo('men')">Men's Collections</a></li>
+          <li><a onclick="navigateTo('women')">Women's Collections</a></li>
+          <li><a onclick="navigateTo('accessories')">Performance Accessories</a></li>
+          <li><a onclick="navigateTo('new')">Latest Releases</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Our Brand</h4>
+        <ul>
+          <li><a href="#" onclick="return false;">About KAIROS</a></li>
+          <li><a href="#" onclick="return false;">Careers</a></li>
+          <li><a href="#" onclick="return false;">Our Responsibility</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Join Our Team</h4>
+        <div class="newsletter-form">
+          <p>Sign up to get early access to exclusive collection drops and specialized training insights.</p>
+          <div class="newsletter-input-group">
+            <input type="email" placeholder="Enter your email" class="newsletter-input">
+            <button class="newsletter-submit" onclick="return false;">Join</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>© 2026 KAIROS Ltd. All rights reserved.</div>
+      <div class="payment-icons">VISA / MC / AMEX / SHOP PAY / G-PAY</div>
+    </div>
+  </footer>
+
+  <script>
+    const products = [
+      { id: 'm1', category: 'men', isNew: true, title: 'KAIROS Apex Seamless Tee', price: '$38.00 USD', img: 'https://images.unsplash.com/photo-1517838277536-f5f99be501cd?q=80&w=600', sizes: ['S','M','L','XL'], desc: 'The Apex Seamless Short Sleeve is engineered to work as hard as you do. Built with structural breathing zones and sweat-wicking properties to keep you completely zeroed-in on your metrics.', color: 'Charcoal Black' },
+      { id: 'w1', category: 'women', isNew: true, title: 'KAIROS Sculpt Leggings', price: '$52.00 USD', img: 'https://images.unsplash.com/photo-1518310383802-640c2de311b2?q=80&w=600', sizes: ['XS','S','M','L'], desc: 'High-waisted, zero distraction architecture. The Sculpt Seamless Leggings are squat-tested, completely continuous, and meticulously contoured to adapt cleanly to body motion frames.', color: 'Core Black' },
+      { id: 'a1', category: 'accessories', isNew: true, title: 'KAIROS Stealth Duffle Bag', price: '$65.00 USD', img: 'https://images.unsplash.com/photo-1601210101306-2d554e855edd?q=80&w=600', sizes: ['O/S'], desc: 'Your comprehensive storage hub layout. Includes high-tensile custom pockets, complete isolated wet-compartment spacing, and waterproof utility base tracking options.', color: 'Matte Stealth Black' },
+      { id: 'w2', category: 'women', isNew: true, title: 'KAIROS Power Ribbed Sports Bra', price: '$32.00 USD', img: 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?q=80&w=600', sizes: ['S','M','L'], desc: 'Mid-to-high support baseline limits profile. Features minimalist double straps loops infrastructure and elasticated compression under-bands to ensure non-slip lock tracking.', color: 'Muted Earth Brown' },
+      { id: 'm2', category: 'men', isNew: false, title: 'KAIROS Onyx 5" Training Shorts', price: '$34.00 USD', img: 'https://images.unsplash.com/photo-1491553895911-0055eca6402d?q=80&w=600', sizes: ['S','M','L','XL'], desc: 'Lightweight side-split execution frame layout. Features strategic mesh pocket ventilation grids and high-stretch matrix interior drawstrings for completely locked positioning.', color: 'Graphite Grey' },
+      { id: 'm3', category: 'men', isNew: false, title: 'KAIROS Combat Base Layer', price: '$45.00 USD', img: 'https://images.unsplash.com/photo-1543326727-cf6c39e8f84c?q=80&w=600', sizes: ['S','M','L'], desc: 'Engineered multi-directional second-skin compression design structure. Acts cleanly to boost standard muscle group temperature regulation cycles while minimizing surface drag variations.', color: 'Hyper Jet Black' },
+      { id: 'm4', category: 'men', isNew: false, title: 'KAIROS Classic Drop Arm Stringer', price: '$28.00 USD', img: 'https://images.unsplash.com/photo-1506152983158-b4a74a01c721?q=80&w=600', sizes: ['M','L','XL'], desc: 'Deep drop armholes variant execution profiles designed to allow clear visualization of lat tracking movements and unrestricted shoulder rotational capability dynamics.', color: 'Classic Deep Black' },
+      { id: 'w3', category: 'women', isNew: false, title: 'KAIROS Seamless Crop Tank', price: '$28.00 USD', img: 'https://images.unsplash.com/photo-1506152983158-b4a74a01c721?q=80&w=600', sizes: ['XS','S','M'], desc: 'Sits perfectly at natural frames waist profiles line. Knit structure blends absolute cotton feel comfort with specialized poly-wick functional operational variables.', color: 'Light Mist Gray' },
+      { id: 'w4', category: 'women', isNew: false, title: 'KAIROS 7" High-Rise Biker Shorts', price: '$36.00 USD', img: 'https://images.unsplash.com/photo-1539185441755-769473a23570?q=80&w=600', sizes: ['XS','S','M','L'], desc: 'Designed to match long-distance metrics and heavy leg-day compression workloads perfectly. Features smooth dual pockets side arrays for essential functional layouts storage.', color: 'Deep Teal Gray' },
+      { id: 'a2', category: 'accessories', isNew: false, title: 'KAIROS Steel Insulated Shaker', price: '$25.00 USD', img: 'https://images.unsplash.com/photo-1602143407151-7111542de6e8?q=80&w=600', sizes: ['750ml'], desc: 'Double-walled thermal insulation properties guarantee formula contents remain completely cold for up to 24 hours. Leak-proof lock loop ensures clean tracking inside gear bags.', color: 'Metallic Silver' }
+    ];
+
+    let currentCollectionContext = 'home';
+
+    window.onload = function() {
+      renderGrids();
+      tickClock();
+      setInterval(tickClock, 1000);
+    };
+
+    function tickClock() {
+      const el = document.getElementById('live-clock');
+      if (!el) return;
+      const now = new Date();
+      const pad = n => String(n).padStart(2, '0');
+      el.textContent = `${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
+    }
+
+    function renderGrids() {
+      const grids = { new: [], men: [], women: [], accessories: [] };
+      const trending = [];
+      products.forEach((p, index) => {
+        const html = `
+          <div class="product-card" onclick="viewProduct('${p.id}')">
+            <div class="product-image-wrap"><img src="${p.img}" alt="${p.title}"></div>
+            <div class="product-info">
+              <h3 class="product-title">${p.title}</h3>
+              <span class="product-price">${p.price}</span>
+            </div>
+          </div>`;
+        if (p.isNew) grids.new.push(html);
+        if (grids[p.category]) grids[p.category].push(html);
+        if (index < 4) trending.push(html);
+      });
+      document.getElementById('grid-new').innerHTML = grids.new.join('');
+      document.getElementById('grid-men').innerHTML = grids.men.join('');
+      document.getElementById('grid-women').innerHTML = grids.women.join('');
+      document.getElementById('grid-accessories').innerHTML = grids.accessories.join('');
+      document.getElementById('homepage-trending-grid').innerHTML = trending.join('');
+    }
+
+    function navigateTo(pageId) {
+      if (pageId !== 'pdp') currentCollectionContext = pageId;
+      document.querySelectorAll('.page-section').forEach(section => section.classList.remove('active-page'));
+      const element = document.getElementById('page-' + pageId);
+      if (element) element.classList.add('active-page');
+      document.querySelectorAll('.site-nav a').forEach(link => link.classList.remove('active'));
+      const activeLink = document.getElementById('nav-' + pageId);
+      if (activeLink) activeLink.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function viewProduct(productId) {
+      const product = products.find(p => p.id === productId);
+      if (!product) return;
+      document.getElementById('pdp-target-image').src = product.img;
+      document.getElementById('pdp-target-title').innerText = product.title;
+      document.getElementById('pdp-target-price').innerText = product.price;
+      document.getElementById('pdp-target-color').innerText = product.color;
+      document.getElementById('pdp-target-desc').innerText = product.desc;
+      const sizeContainer = document.getElementById('pdp-size-container');
+      sizeContainer.innerHTML = '';
+      product.sizes.forEach((size, index) => {
+        const sizeBox = document.createElement('div');
+        sizeBox.className = `size-option ${index === 0 ? 'selected' : ''}`;
+        sizeBox.innerText = size;
+        sizeBox.onclick = function() {
+          document.querySelectorAll('.size-option').forEach(b => b.classList.remove('selected'));
+          sizeBox.classList.add('selected');
+        };
+        sizeContainer.appendChild(sizeBox);
+      });
+      navigateTo('pdp');
+    }
+
+    function goBackToCollection() { navigateTo(currentCollectionContext); }
+  </script>
+</body>
+</html>
